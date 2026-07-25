@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow Fairy Tarot</title>
+<style>
+  body { 
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; 
+    background-color: #fdf8f5; 
+    text-align: center; 
+    color: #4a4a4a; 
+    margin: 0; 
+    padding: 15px; 
+    overflow-x: hidden;
+  }
+  h1 { color: #d98880; font-size: 24px; margin-top: 5px; margin-bottom: 2px; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+  .subtitle { font-size: 12px; color: #ba7a72; margin-bottom: 15px; letter-spacing: 1px; font-weight: bold; }
+  #instruction { font-size: 15px; font-weight: bold; color: #e59866; min-height: 24px; margin-bottom: 12px; }
+  
+  /* Mode selector (single draw / three-card draw) */
+  .mode-selector {
+    display: inline-flex;
+    background-color: #f4ece8;
+    padding: 4px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .mode-btn {
+    background: none;
+    border: none;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #a89490;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .mode-btn.active {
+    background-color: #ba7a72;
+    color: white;
+    box-shadow: 0 4px 10px rgba(186, 122, 114, 0.25);
+  }
+
+  /* Card layout area */
+  .single-card-area {
+    display: block;
+    margin-bottom: 15px;
+  }
+  .three-cards-area {
+    display: none;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 15px auto;
+    max-width: 480px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #ba7a72;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    opacity: 0.9;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  
+  /* Card styling and 3D flip effect */
+  .card-container { perspective: 1000px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  
+  .single-card-area .card-container {
+    width: 200px;
+    height: 300px;
+    margin: 0 auto;
+  }
+  .three-cards-area .card-container {
+    width: 95px;
+    height: 142px;
+  }
+  @media (min-width: 400px) {
+    .three-cards-area .card-container {
+      width: 115px;
+      height: 172px;
+    }
+  }
+  @media (min-width: 480px) {
+    .three-cards-area .card-container {
+      width: 130px;
+      height: 195px;
+    }
+  }
+
+  .card { 
+    width: 100%; 
+    height: 100%; 
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    transform-style: preserve-3d; 
+    position: relative; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08); 
+    border-radius: 12px;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .card-face { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    backface-visibility: hidden; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    border: 3px solid #fff; 
+    box-sizing: border-box; 
+  }
+  
+  /* Card back (uses ura001 from the images folder as background) */
+  .card-front { 
+    background: url('images/ura001.webp') center/cover no-repeat;
+    background-color: #f7dcd9; /* Fallback background color if the image is missing */
+  }
+  
+  /* Card front (after flipping) */
+  .card-back { 
+    background-color: #fff; 
+    transform: rotateY(180deg); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .card-back img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 9px; 
+  }
+  
+  /* Result text box */
+  .result-box { 
+    margin-top: 20px; 
+    padding: 20px; 
+    border-radius: 12px; 
+    background: rgba(255,255,255,0.92); 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    display: none; 
+    max-width: 460px; 
+    margin-left: auto; 
+    margin-right: auto; 
+    text-align: left; 
+    opacity: 0; 
+    transition: opacity 0.5s ease; 
+  }
+  .result-box.show { display: block; opacity: 1; }
+  
+  .result-item { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #f5dcd9; }
+  .result-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  
+  .res-badge { display: inline-block; font-size: 10px; font-weight: bold; color: #fff; background-color: #e59866; padding: 1px 8px; border-radius: 10px; margin-bottom: 6px; }
+  .res-title { font-size: 16px; font-weight: bold; color: #d98880; margin-top: 0; margin-bottom: 6px; }
+
+  /* Link to the PDF guide (a subtle mini link) */
+  .pdf-cta-mini {
+    display: none;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid #eee4e0;
+    text-align: center;
+  }
+  .pdf-cta-mini-title {
+    font-size: 11px;
+    color: #b0aca8;
+    margin-bottom: 4px;
+  }
+  .pdf-cta-mini-link {
+    font-size: 12px;
+    color: #9aa8b3;
+    text-decoration: underline;
+  }
+  .pdf-cta-mini-link--disabled {
+    color: #c7cdd2;
+    text-decoration: none;
+    cursor: default;
+  }
+  .pdf-cta-mini-note {
+    font-size: 9.5px;
+    color: #c4bfba;
+    margin-top: 3px;
+  }
+  .res-message { font-size: 13.5px; line-height: 1.6; color: #5a5a5a; margin-bottom: 0; }
+  
+  button.action-btn { background-color: #8caec6; color: white; border: none; padding: 12px 30px; font-size: 15px; font-weight: bold; border-radius: 30px; cursor: pointer; display: none; margin-top: 15px; box-shadow: 0 4px 10px rgba(140, 174, 198, 0.3); transition: transform 0.2s; }
+  button.action-btn:hover { transform: translateY(-2px); background-color: #7ba2bf; }
+</style>
+</head>
+<body>
+
+<h1>❄️ Snow Fairy Tarot 🕊️</h1>
+<div class="subtitle">~ 100% Gentle, Every Day ~</div>
+
+<div class="mode-selector">
+  <button class="mode-btn active" id="btnModeOne" onclick="switchMode('one')">Draw a Card</button>
+  <button class="mode-btn" id="btnModeThree" onclick="switchMode('three')">Past, Present & Future</button>
+</div>
+
+<div id="instruction">Tap a card to begin</div>
+
+<div class="single-card-area" id="singleCardArea">
+  <div class="card-container" onclick="flipSingleCard()">
+    <div class="card" id="oneCard">
+      <div class="card-face card-front"></div>
+      <div class="card-face card-back" id="oneCardResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="three-cards-area" id="threeCardsArea">
+  <!-- Past -->
+  <div class="card-wrapper">
+    <div class="card-label">Past</div>
+    <div class="card-container" onclick="flipThreeCard(0)">
+      <div class="card" id="threeCard0">
+        <div class="card-face card-front"></div>
+        <div class="card-face card-back" id="threeCardResult0"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Present -->
+  <div class="card-wrapper">
+    <div class="card-label">Present</div>
+    <div class="card-container" onclick="flipThreeCard(1)">
+      <div class="card" id="threeCard1">
+        <div class="card-face card-front"></div>
+        <div class="card-face card-back" id="threeCardResult1"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Future -->
+  <div class="card-wrapper">
+    <div class="card-label">Future</div>
+    <div class="card-container" onclick="flipThreeCard(2)">
+      <div class="card" id="threeCard2">
+        <div class="card-face card-front"></div>
+        <div class="card-face card-back" id="threeCardResult2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="result-box" id="resultBox">
+  <div id="resultItemsContainer"></div>
+</div>
+
+<button class="action-btn" id="resetBtn" onclick="resetAll()">Draw Again</button>
+
+<div class="pdf-cta-mini" id="pdfCtaMini">
+  <div class="pdf-cta-mini-title">Want to explore this card more deeply?</div>
+  <span class="pdf-cta-mini-link pdf-cta-mini-link--disabled" aria-disabled="true" title="The English PDF guide is coming soon">📖 Full PDF Guide (Coming Soon)</span>
+  <div class="pdf-cta-mini-note">The English guide is currently in the works</div>
+</div>
+
+<script>
+  // ==========================================
+  // [Card data settings (22 cards)]
+  // Image filenames point to the images/ folder next to this HTML file.
+  // ==========================================
+  const cards = [
+    {
+      title: "0. The Fool",
+            image: "images/000.webp",
+      messages: [
+        [
+          "A big chance for a fresh start, chirp! Even if you're not ready, that's okay. I'll turn into the wind and gently push your back — let's skip toward whatever excites you!",
+          "Not knowing what happens next is actually the fun part! Choose the path that makes your heart feel light as a feather. I'll be watching from the sky, so fly on without worry, chirp!",
+          "No need for a perfect plan today, chirp! Just hop toward whatever makes your heart go \"ooh, that sounds fun\" — that's a perfect score. Mistakes melt away like snow, don't worry!"
+        ],
+        [
+          "You've taken so many brave \"let's just try it\" steps to get here. That playful spirit became the seed of the happiness you have now — you did so well, chirp!",
+          "You followed your own excitement instead of worrying what others thought. That honest, free heart saved you from so many stuffy situations. Truly the right call, chirp!",
+          "You jumped into new places without fearing failure — that's incredibly cool, chirp! Starting with empty hands gave you the freedom you enjoy today!"
+        ],
+        [
+          "Right now you're a free little bird, chirp! No need for boring rules — put your \"this looks fun\" feeling first. Trust that excited little voice in your heart!",
+          "Take a break from rigid plans and drift with the wind today, chirp! A chance café or a spontaneous little detour might be hiding a wonderful surprise.",
+          "You're free from \"I have to do this,\" so stretch your wings and relax, chirp. Your soft, easy smile is warming everyone around you right now."
+        ],
+        [
+          "A brand new story full of excitement is about to begin, chirp! Let's enjoy the thrill of not knowing what happens next, together. The future is wide open, and it's yours to color freely!",
+          "A fresh new starting line is coming into view, chirp! Reset every past mistake and start light on your feet. The snow fairies will bless your new journey with sparkling snow dust!",
+          "A wonderful, still-unseen world is waiting for you, chirp! Don't overthink it — just leap in with a cheerful \"here goes!\" Surprisingly warm people and happy moments will welcome you!"
+        ]
+      ]
+    },
+    {
+      title: "I. The Magician",
+            image: "images/001.webp",
+      messages: [
+        [
+          "The magic sleeping inside you is waking up today, chirp! Everything you need is already in your hands. Go start your own wonderful chapter with confidence!",
+          "You're overflowing with the talent to turn any idea into something real today, chirp! Create the thing you've always wanted, and get moving!",
+          "I'll blow away any \"can I really do this?\" worries with a cool breeze, chirp. You're a wonderful creator — wave your wand and begin something new!"
+        ],
+        [
+          "You worked hard preparing and experimenting whenever you wanted to start something new. That dedication is now solidly part of your strength, chirp!",
+          "You carved your own path with your own hands, unafraid to start from zero. Your skill and passion have shaped so many things — well done, chirp!",
+          "You kept nurturing ideas and sharpening \"your own weapon\" with quiet effort. That studious spirit is now the best foundation you stand on, chirp!"
+        ],
+        [
+          "Your ideas and personality are sparkling today, chirp! Turn that \"I want to try this\" instinct into action right now — when you move, everything around you moves like magic!",
+          "You're brimming with confidence, in perfect shape for a fresh start, chirp. Use every tool and chance in front of you to color the world your way!",
+          "Your words and flashes of insight are giving everyone a happy little jolt of \"wow,\" chirp. Believe in your endless talent — it's time to take that step!"
+        ],
+        [
+          "A wonderful stage with you as the star is waiting, chirp! Everything will click smoothly into place, so relax and enjoy the days you're about to create!",
+          "Your hidden talent is about to bloom and pull in a fantastic opportunity, chirp. You'll reach your goal in a way nobody else thought of!",
+          "New projects will glide into motion astonishingly smoothly! The snow fairies are sprinkling a little magic to help your success along, chirp!"
+        ]
+      ]
+    },
+    {
+      title: "II. The High Priestess",
+            image: "images/002.webp",
+      messages: [
+        [
+          "Your intuition is a perfect ten today, chirp! Step away from the noise outside and listen to the quiet voice in your heart — a gentle answer will come.",
+          "Trust the feeling of \"this just seems right\" more than overthinking, chirp. Your intuition, clear as fresh snow, knows the best answer.",
+          "When outside opinions get loud, fold your ears and listen to your own heart, chirp. You already know what makes you happiest — trust your own wisdom."
+        ],
+        [
+          "You quietly read the room and held your feelings in check, watching over things wisely. I want to applaud that kindness and care with all my heart, chirp!",
+          "You stayed calm and looked at things from a step back instead of getting swept away by emotion. That steady beauty of yours has calmed many storms, chirp.",
+          "You carefully protected your knowledge and rich sensitivity through quiet reading and study. I know about your intellectual effort that nobody else saw, chirp!"
+        ],
+        [
+          "This is a moment to quietly settle your heart, chirp. Even without rushing, trusting the \"this feels right\" sense deep inside will never lead you wrong.",
+          "Your calm, elegant presence is refreshing everyone around you. Enjoy a quiet moment all to yourself with your favorite cup of tea, chirp.",
+          "You don't have to force an answer out. Your intuition is already prepared — just wait for your heart to softly whisper \"now,\" chirp. You're on the right track."
+        ],
+        [
+          "Your heart is becoming clear, and the true nature of things is coming into focus, chirp. Deep calm and steady wisdom will guide you to gentle, peaceful days.",
+          "The answer or truth you've been searching for will appear right before you, chirp. Confusion clears, leaving a wonderful sense of clarity and peace.",
+          "Your secret plans and ideas will move forward in beautiful harmony, chirp. Intellectual success and quiet, fulfilling happiness are on the way — rest easy."
+        ]
+      ]
+    },
+    {
+      title: "III. The Empress",
+            image: "images/003.webp",
+      messages: [
+        [
+          "Take a day off from trying hard, and settle into a warm, cozy spot, chirp! Feel loved, feel fulfilled, eat something delicious, and pamper yourself today.",
+          "You always work so hard, but today you have full permission to be spoiled, chirp! If there's something you want, ask sweetly — it'll all come true!",
+          "Love and abundance are drifting softly around you, chirp. Soak in a warm bath or wrap yourself in a fluffy blanket and enjoy the ultimate comfort!"
+        ],
+        [
+          "You've shared so much love and warmth with everyone around you, making them happy. Thank you for always thinking of others, chirp!",
+          "You spread warm smiles and happiness, gently nurturing a fruitful environment. Just having you around made everyone feel safe, like resting in a mother's arms, chirp!",
+          "You've enjoyed your work and daily life with love and rich sensitivity. That abundant lifestyle and gentle heart are calling in the fulfillment you feel now, chirp!"
+        ],
+        [
+          "Blessings and love are overflowing all around you right now, chirp. There's no need to hold back — just accept every bit of \"I'm happy\" you feel!",
+          "Your kindness and charm are drawing people in like a magnet, chirp. Treat yourself to something delicious today and enjoy things that delight your senses!",
+          "Your effort is finally blossoming into gentle abundance, chirp. This is your reward for working so hard — enjoy it fully, with a 100% smile!"
+        ],
+        [
+          "A season of rich harvest for both heart and life is coming, chirp! Things you've wanted will arrive naturally, along with warm new encounters.",
+          "A future full of smiles and warm love is forming around you, chirp. Nothing will be missing from your warm, delicious days ahead — look forward to it!",
+          "Your life and precious relationships will keep ripening into something richer and happier. The snow fairies will scatter petals to celebrate your abundant future, chirp!"
+        ]
+      ]
+    },
+    {
+      title: "IV. The Emperor",
+            image: "images/004.webp",
+      messages: [
+        [
+          "Your unshakable will is going to make today wonderful, chirp! Once you've decided, stand firm and move forward — I'll perch on your head and guide the way!",
+          "Hold your head high with confidence, chirp! Today you're full of the kind of steady energy people naturally want to rely on. Trust your own rules and act boldly!",
+          "You have the strength to calmly wrap up any difficulty with an \"it's okay, I've got this,\" chirp. I've got your back — lead the way, your way!"
+        ],
+        [
+          "You carried real responsibility, leading others and finishing what needed to be done. Reliable and truly admirable, chirp!",
+          "You didn't run from difficulty — you held your ground firmly for yourself and others. Your dependable follow-through has won everyone's heart, chirp!",
+          "You planned toward your goals and turned them into reality step by determined step. That steady effort is the foundation of the trust you have now, chirp!"
+        ],
+        [
+          "Right now you're a strong, dependable leader, chirp! Everyone trusts you. Stand firm in your decisions — I'll vouch for you!",
+          "You're keeping things solidly under control without getting swept up in emotion. Just your steady presence makes people feel \"I'm safe with this person.\"",
+          "You're the reliable emperor ruling your own little kingdom right now, chirp. You have the strength to move confidently toward your goal, no hesitation."
+        ],
+        [
+          "What you've worked so hard to build is settling into something solid and stable, chirp. A future full of accomplishment and deep security is right around the corner!",
+          "Your leadership, or the project you poured effort into, is about to succeed beautifully, chirp. Everyone will recognize your ability and give you a well-earned place of honor!",
+          "Your foundation is locking firmly into place, bringing unwavering security, chirp. With solid support behind you, you'll get to rule your own little kingdom happily."
+        ]
+      ]
+    },
+    {
+      title: "V. The Hierophant",
+            image: "images/005.webp",
+      messages: [
+        [
+          "A warm day of kindness and trust spreading around you, chirp. When things get tough, don't carry it alone — say \"help me\" to someone you trust. They'll gladly lend a hand!",
+          "Your past experience and knowledge become a warm guide for someone today, chirp. Give and receive gentle advice, and let those warm bonds grow!",
+          "The spirit of \"we're in this together\" wraps today in big reassurance, chirp. A little respect for manners and rules will make things go surprisingly smoothly!"
+        ],
+        [
+          "You walked forward following the rules, lending an ear to others, valuing harmony. The kindness you kept has saved so many people around you — thank you, chirp.",
+          "You've built trust by staying sincere with everyone and honoring promises and manners. That sincerity created a wonderful circle of security around you, chirp!",
+          "You quietly lent wisdom or warm words to people who were struggling. Everyone truly appreciates your thoughtful kindness, chirp!"
+        ],
+        [
+          "Your sincerity and warmth are becoming everyone's little oasis, chirp. Being mindful of past experience and promises today will wrap you in even more security.",
+          "Right now, honestly accepting advice or relying on a trusted expert is your best lucky move, chirp. Don't worry alone — lean on warm connections.",
+          "Your open heart and compassionate attitude are strengthening your bonds with others, chirp. A warm, gentle time flows as everyone supports each other while keeping their word."
+        ],
+        [
+          "Bonds with wonderful allies who wrap you in warmth, and friends who truly understand you, will deepen further, chirp. Days of mutual support and happiness are promised.",
+          "The problem you've been carrying moves toward resolution through remarkably honest, peaceful advice, chirp. Warm cooperation and trust will bring deep peace of mind.",
+          "In school, work, or relationships, you'll meet wonderful teaching or guidance that leaves you fully satisfied, chirp. Confidence and happiness await on this clear, steady road!"
+        ]
+      ]
+    },
+    {
+      title: "VI. The Lovers",
+            image: "images/006.webp",
+      messages: [
+        [
+          "A heart-fluttering happy day full of exciting choices, chirp! Pick whatever feels \"fun\" or \"comfortable\" — that's the right route. Let's dance along with you!",
+          "A day of wonderful chemistry with your favorite person or hobby, chirp! Express your \"like\" honestly, and warm happiness will come pouring in like an avalanche!",
+          "If you're torn, choose whichever makes your heart flutter more, chirp. Today your intuition is pointing you straight at the right path, like an angel whispered it!"
+        ],
+        [
+          "You cherished your own \"likes\" and connected honestly with people and things you loved. Trusting that pure flutter of the heart made you who you are today, chirp!",
+          "Instead of forcing yourself to match others, you bravely chose what felt \"comfortable\" to your heart. That purity built the warm relationships you have now, chirp!",
+          "You valued harmony with others and enjoyed comfortable conversation and wonderful collaboration. Your happy smile has delighted so many people, chirp!"
+        ],
+        [
+          "Surrounded by things you love, your heart keeps warming up in little moments, chirp. Don't hold back your excitement — enjoy the happiness fully!",
+          "Wonderful goodwill and empathy are overflowing around you right now, chirp. A simple smiling \"thank you\" will make your relationships even warmer!",
+          "A wonderful chance to choose is here, chirp! Pick whichever direction makes your heart light and happy — the snow fairies are cheering you on with little trumpets!"
+        ],
+        [
+          "A wonderful encounter or choice that fills your heart with excitement is waiting, chirp! The path ahead starts sparkling, and a smile you can't hold back opens up.",
+          "A heartwarming new hobby, or a partnership where you truly click, is about to begin, chirp. Every day will feel like a happy little date!",
+          "All the pieces fit together beautifully, and whatever you choose leads to happiness and harmony, chirp! Look forward to days that feel like falling in love."
+        ]
+      ]
+    },
+    {
+      title: "VII. The Chariot",
+            image: "images/007.webp",
+      messages: [
+        [
+          "Full power, chirp! Your passionate engine is roaring. Dash straight toward your goal without hesitation — I'll run alongside you at wind speed!",
+          "A strong \"I will absolutely get this done\" energy gives your back a big pair of wings today, chirp! Push right through any rival or obstacle!",
+          "Even with a little hiccup along the way, today's momentum will carry you right through it, chirp! Trust your instincts and speed — full throttle toward happiness!"
+        ],
+        [
+          "You never gave up facing difficulty — you broke through the wall with everything you had. That courage and unbreakable spirit is amazing, chirp! Gold medal for you.",
+          "You brushed off doubt and hesitation and dashed down the one path you chose. That unwavering drive brought you all the way here, chirp!",
+          "You skillfully balanced two opposing forces and still claimed victory. Your unbreakable challenger spirit deserves a heartfelt cheer, chirp!"
+        ],
+        [
+          "Right now you have incredible horsepower to push things forward all at once, chirp! When the moment feels right, go for it without hitting the brakes.",
+          "You're brimming with breakthrough power that will surprise everyone, chirp! Don't hold back your drive — charge confidently toward your goal!",
+          "You're an unstoppable challenger today, chirp! Even obstacles just add to the fun — courage and momentum are burning bright in your heart!"
+        ],
+        [
+          "You'll seize your target and claim a wonderful victory, chirp! Speed will carry you straight to your ideal place — get ready to celebrate!",
+          "A long-running competition or tough mission ends in triumph, chirp. Your decisiveness and speed bring an incredibly satisfying happy ending!",
+          "Two paths merge into one without hesitation, leading to an explosive leap forward, chirp. Nothing stands in your way — just pure acceleration toward the goal!"
+        ]
+      ]
+    },
+    {
+      title: "VIII. Strength",
+            image: "images/008.webp",
+      messages: [
+        [
+          "Real strength is a warm hug and quiet patience, chirp. Even if anxiety or frustration rises, calmly wrap it in reassurance. Your gentle love melts everything.",
+          "No need to get angry or fight, chirp. Today you can handle everything with an embracing warmth that wins everyone over — your smile is the strongest magic!",
+          "\"Patiently waiting\" is today's greatest power, chirp. Gently soothe your restless heart the way you'd calm a wild animal. It will all work out."
+        ],
+        [
+          "Even when results didn't come right away, you endured and gently overcame it. Your persistence and depth of love deserve real respect, chirp. Well done!",
+          "You managed your emotions and patiently worked through tough relationships or hard work with love. I want to hug the quiet, grown-up strength you showed, chirp!",
+          "Even when your heart nearly broke, you never gave up your beliefs, meeting things with gentle flexibility. That true strength is what makes you shine today, chirp!"
+        ],
+        [
+          "Right now you have a soft yet strong heart that can weather any storm, chirp. Meet things with a warm smile instead of force, and it'll all work out.",
+          "Hug your own negative feelings as proof that you're trying hard, chirp. Your quiet strength can turn any tough spot into a gentle opportunity!",
+          "There's no need to rush, not even a little, chirp. Your persistence and deep compassion are steadily guiding things to their best shape. Trust yourself and wait calmly."
+        ],
+        [
+          "What you believed in and worked hard for is finally bearing fruit as real trust and reward, chirp. You'll gain true peace of mind and confidence by gently taming the challenge.",
+          "Even the highest wall quietly turns into a beautiful flower field through your unbreakable heart and warm love, chirp. Wonderful confidence is on its way!",
+          "A bond of deep, wordless trust between you and others is completing itself, chirp. The patience you showed quietly will return as a lifelong treasure."
+        ]
+      ]
+    },
+    {
+      title: "IX. The Hermit",
+            image: "images/009.webp",
+      messages: [
+        [
+          "Enjoy a quiet spot today with a warm cup of cocoa and some time alone, chirp. Sorting through your thoughts will reveal a lovely, sparkling answer.",
+          "Step away from the noise, dim the lights, and watch a candle flicker, chirp. In the quiet, your true wish shines gently.",
+          "Take a break from matching others and put your true feelings first today, chirp. Time to think deeply and savor the moment nourishes your heart the most."
+        ],
+        [
+          "You thought things through with your own mind instead of following outside opinions, searching for what truly mattered. That deep thinking and clear gaze are reassuring, chirp!",
+          "You kept going on a quiet, philosophical journey inward, unafraid of being alone. Staying honest with yourself gave you the steady core you have now, chirp!",
+          "Through many experiences, you quietly gathered deep wisdom and gentle kindness. Your calm presence has helped people without you even saying a word, chirp."
+        ],
+        [
+          "Right now you're gathering deep wisdom, chirp. No need to rush and match everyone else. Light the lantern in your heart and slowly look at your true feelings.",
+          "Don't worry about others' opinions, chirp. Right now, it's perfectly fine to dig deep into what's right for you. A quiet, thoughtful, beautiful time surrounds you.",
+          "If you're a little tired, try switching off your phone and enjoying the silence, chirp. Your own inspiration will whisper the best hints for what comes next."
+        ],
+        [
+          "Like mist clearing, the right path ahead becomes clear, chirp! The lantern in your heart will gently light not just your steps, but those of others too.",
+          "The \"life theme\" or the thing you truly want to do finally becomes clear, chirp. With doubt gone, you can walk your path one confident step at a time!",
+          "Your deep knowledge and experience get recognized, and a chance to shine as a wonderful advisor or mentor arrives, chirp. People will come to you for wisdom, grateful for it."
+        ]
+      ]
+    },
+    {
+      title: "X. Wheel of Fortune",
+            image: "images/010.webp",
+      messages: [
+        [
+          "A super lucky wave is rolling in, chirp! If something feels intriguing, ride that wave without hesitation. We fairies will flap our wings behind you with all our might!",
+          "A miraculous day where timing lines up perfectly, chirp! Even things you'd normally hesitate over — just go with the flow today. The wheel of fortune is spinning fast!",
+          "If an interesting change or a happy invitation shows up, that's a sign of good luck, chirp! Don't worry about being unprepared — just smile and catch the chance!"
+        ],
+        [
+          "You flexibly rode out the waves of change and shifting timing to get here. You seized every chance and held on tight — applause for your strength, chirp!",
+          "You caught sudden strokes of good fortune and unexpected encounters skillfully, turning crisis into opportunity. Your sharp instinct and action were truly impressive, chirp!",
+          "You never feared the ups and downs of fate and kept facing forward without stopping. That positive brightness is exactly what pulled in this huge wave of luck, chirp!"
+        ],
+        [
+          "Right now the gears of your life are clicking into place and spinning fast, chirp! Interesting changes and happy news are on the way — receive them with a smile.",
+          "Delightful coincidences and \"no way!\" moments of synchronicity keep happening today, chirp. The flow is carrying you exactly where you need to be, so relax and enjoy it!",
+          "The mood and situation around you are shifting toward happiness all at once, chirp. Answer \"yes\" without hesitation, and every door will open on its own!"
+        ],
+        [
+          "The best lucky timing is coming, chirp! Things that were stuck will move surprisingly smoothly, and a happy turn of events beyond what you imagined awaits.",
+          "A major turning point in life, where fate shifts dramatically for the better, is coming, chirp! Everything lines up to support you toward a deeply satisfying outcome!",
+          "A chance you've longed for, or a fated meeting with someone you've wanted to see, arrives out of nowhere, chirp! Get ready for news so good it makes you glad to be alive!"
+        ]
+      ]
+    },
+    {
+      title: "XI. Justice",
+            image: "images/011.webp",
+      messages: [
+        [
+          "Your sincerity and sense of balance are bringing warm harmony to today, chirp. Don't lean too far either way — stay in the middle spot that feels most comfortable to you.",
+          "A clear, intelligent day where you can view things flatly without getting swept up in the noise, chirp. Your judgment today is spot-on — trust it with confidence!",
+          "\"Be kind and honest, to yourself and others\" is today's lucky move, chirp. A clean, refreshing harmony forms as everyone respects each other's views!"
+        ],
+        [
+          "You always listened to others and made fair, kind decisions so no one got hurt. Because you were there, everyone could feel at ease — thank you, chirp!",
+          "Even when emotions threatened to pull you off course, you always held to your conscience and what felt right. That sincere, upright path is something to be truly proud of, chirp!",
+          "You worked hard to keep your relationships and your own life beautifully balanced. That effort to keep things in order is what created today's peace, chirp!"
+        ],
+        [
+          "Right now you have a calm, unshakable core, chirp. If you judge by what you believe is right instead of getting swept up in emotion, everything will fall into balance beautifully.",
+          "Your fair, honest attitude toward everyone is earning great respect from those around you, chirp. Stand tall and voice the rules you believe in with confidence.",
+          "Your heart is remarkably clear and steady right now, chirp. This is the perfect moment to make a clean, confident decision on something you've been torn about!"
+        ],
+        [
+          "Your sincere attitude all along gets recognized, and everything resolves in a way that leaves you fully satisfied, chirp! Clarity of heart brings fair, comfortable days ahead.",
+          "A long negotiation, or something you couldn't decide on, settles in a way that satisfies everyone completely, chirp! Unfairness dissolves, and a weight lifts off your shoulders.",
+          "Fair recognition and wonderful results, matching all the effort you put in, arrive right on time, chirp. Days of deep relief and joy — \"my effort really paid off\" — are coming!"
+        ]
+      ]
+    },
+    {
+      title: "XII. The Hanged Man",
+            image: "images/012.webp",
+      messages: [
+        [
+          "No need to force yourself to move right now — try hanging upside down from a branch and just take in the view, chirp! A slight shift in perspective might reveal something wonderful.",
+          "You're not \"stuck\" — you're in a luxurious suspense-filled time for deep thinking, chirp! Stop struggling, let your body relax, and a new path will mysteriously appear.",
+          "Enduring a little for someone else, or for a bigger purpose, makes you truly beautiful right now, chirp. That devotion will surely come back to you as a wonderful gift!"
+        ],
+        [
+          "Even in a frustrating situation that wasn't going your way, you kept up your effort without giving in, waiting patiently for the right timing. That patience is a huge stockpile of energy, chirp!",
+          "Even during trials that felt like \"why me?\", you learned from them and shifted your perspective completely to get through. A big round of applause for your bottomless toughness, chirp!",
+          "You gently let go of pride and ego, quietly accepting the flow of things as you moved forward. That grown-up composure and patience made you so much deeper as a person, chirp!"
+        ],
+        [
+          "It might look like nothing is moving right now, but it's actually a precious charging period, gathering strength, chirp. Relax, take it slow, and let your ideas simmer.",
+          "Even if everyone else is rushing around, you don't need to jump in and panic too. Watching quietly and observing deeply will reveal a treasure route only you can see, chirp.",
+          "The patience or small sacrifice you're making now isn't wasted at all, chirp. You'll look back a hundred times and think, \"that time is exactly why I'm here now.\""
+        ],
+        [
+          "A breakthrough is coming that feels like fog clearing — \"oh, so that's what it meant!\", chirp! Your effort pays off, and a moving moment where everything starts fresh awaits.",
+          "The time of patiently enduring ends, and your patience brings a stunning turnaround, chirp! Wonderful results everyone can agree on, and an outpouring of praise for you, are coming!",
+          "A stubborn situation, or someone's rigid heart, softens and melts under your warm, patient attitude, chirp. A wonderful new world of harmony, filled with love and gratitude, opens up!"
+        ]
+      ]
+    },
+    {
+      title: "XIII. Death",
+            image: "images/013.webp",
+      messages: [
+        [
+          "Time to shed your old shell and become brand new, chirp! When something ends, it's a big chance for something even happier to begin. No need to be scared, chirp!",
+          "\"The end\" is just another name for \"the start,\" chirp. Cutting ties with something that wasn't working, or a relationship that felt heavy, will leave your heart surprisingly light!",
+          "Like snow blanketing the town in white, your worries and past are getting a full reset today, chirp! Time to start drawing a brand new story, just the way you like it!"
+        ],
+        [
+          "You bravely let go of a sad goodbye or something you were still attached to, and moved past it. It hurt, but you kept walking forward — well done, chirp. There, there.",
+          "You found the courage to release attachment and forced effort, accepting a big reset. Because you broke that old shell, fresh new energy is filling you now, chirp!",
+          "No matter how painful, you made peace with \"there's no going back,\" cleared away the past, and stood back up. That clean break and strong restart is truly admirable, chirp!"
+        ],
+        [
+          "Now is a detox time to clear out the things inside you that you no longer need, chirp. Let go of an attachment you're ready to release, and new happiness will slip right in.",
+          "The flow is shifting whether you like it or not, but this is a big kindness helping you spread your wings even further, chirp! Drop an old habit and breathe in the fresh air.",
+          "Try letting go of whatever you've been clinging to, chirp. Once your hands are free, you can hold something even bigger with both arms. Letting go is the ultimate strength, chirp!"
+        ],
+        [
+          "A brand new, cloudless morning is coming, chirp! Old wounds fade away completely, leaving you refreshed and ready to start an exciting new chapter of life.",
+          "A stagnant situation flips completely, and everything fills with dazzling light, chirp. A brand new you will attract wonderful opportunities one after another!",
+          "Having fully embraced the new flow, happiness beyond your past self's imagination is coming your way, chirp! Days where you'll laugh and say \"I'm so glad I changed course back then!\" are waiting!"
+        ]
+      ]
+    },
+    {
+      title: "XIV. Temperance",
+            image: "images/014.webp",
+      messages: [
+        [
+          "A day where your heart and body settle into a calm, gentle rhythm, chirp. Skip the forcing yourself today — sip something warm and let yourself heal.",
+          "Avoiding extremes and gently protecting your own pace is today's little magic, chirp. Both work and personal life will flow smoothly, like water finding its way.",
+          "A day when you can gently blend different opinions or ideas into something new and happy, chirp. Your flexible heart can soften everyone's rough edges."
+        ],
+        [
+          "You skillfully blended the feelings and opinions around you, always creating a calm, gentle atmosphere. Because you kept the balance, everyone could live peacefully, chirp.",
+          "You never rushed or exploded with emotion, always handling things with a calm, peaceful attitude. Your composure prevented so many close calls, chirp!",
+          "You listened closely to your heart and body, gently adjusting your health and rhythm. The snow fairies deeply admire the kindness you showed yourself, chirp!"
+        ],
+        [
+          "You're in a beautifully calm cycle right now, chirp. No extremes needed — just bring in a little comfort at a time. I'll warm things up right beside you.",
+          "Keeping things at \"just the right amount\" without overdoing it is wonderful, chirp. Being your natural self keeps relationships smooth and unnecessary stress fading away.",
+          "This is a time to skillfully combine different things and discover a new kind of comfort, chirp. Your sense of balance is at its best, so everything settles peacefully."
+        ],
+        [
+          "Your heart, body, and relationships are all fitting together in harmony, chirp. Effortless days that flow like water, without exhaustion, will keep going.",
+          "You'll find an environment or job that fits you perfectly, gentle and undemanding, chirp. Your heart will feel as steady and cozy as a warm bath, every day!",
+          "A once-prickly situation softens miraculously, settling into surprising harmony, chirp. A future full of caring partnership and wonderful bonds is growing."
+        ]
+      ]
+    },
+    {
+      title: "XV. The Devil",
+            image: "images/015.webp",
+      messages: [
+        [
+          "Take a break from work and effort today — it's a day to spoil yourself completely, chirp! Enjoy your favorite treat and lounge in a cozy blanket all you like!",
+          "Today's a day where a little mischief or selfishness is allowed, chirp! Diets and discipline are on pause — let's happily give in to fun temptation with the snow fairies!",
+          "No matter what anyone says, today you're a genius at being spoiled, chirp! Enjoy what you love as much as you want, and fill your heart with delicious energy!"
+        ],
+        [
+          "You tied yourself tightly to \"I have to\" and \"I must be perfect,\" pushing yourself hard. That seriousness is admirable, but you endured so much — there, there, chirp.",
+          "You kept surviving, even while struggling, against a habit you couldn't quit or a tight relationship you couldn't escape. That incredible endurance and strength deserves my biggest hug, chirp!",
+          "You learned the strength of sometimes indulging your instincts instead of holding back your desires or true feelings. That very human charm is your appeal today, chirp!"
+        ],
+        [
+          "Right now you need a little cozy laziness, chirp! Be honest about what you want and fully enjoy something fun. You lose out if you never let loose once in a while!",
+          "Even if there's something you \"know but can't quit,\" don't scold yourself today, chirp. It's a gentle sign that your heart is trying its best to find balance.",
+          "Take a good look at the chains holding you, chirp. The key was in your hands all along. Remember you can walk away anytime, and let your shoulders relax a little."
+        ],
+        [
+          "The chains of \"assumptions\" and \"obligation\" that were binding you will click open, leaving your heart amazingly light, chirp. Freedom to enjoy being yourself is within reach!",
+          "A happy escape from a painful bad habit or lingering tie is waiting — you'll graduate surprisingly cleanly, chirp! Become a free bird and soar through the open sky!",
+          "Your charm is about to explode, sweeping everyone off their feet in a little devilish popularity spike, chirp! Surrounded by \"I love this!\" moments, you'll live life energetically!"
+        ]
+      ]
+    },
+    {
+      title: "XVI. The Tower",
+            image: "images/016.webp",
+      messages: [
+        [
+          "Old walls and assumptions come crashing down, and the view suddenly opens up bright — a shocking detox day! It might startle you at first, but this is the foundation for a wonderful new world. The snow fairies are holding your hand tight, so you'll be just fine.",
+          "Even a sudden change of plans or surprise is really the universe's kind way of saying \"there's a better way,\" chirp. Enjoy this lucky chance wearing the disguise of a crisis!",
+          "The tight thread of stubbornness or forced effort snaps free today, chirp. If something breaks, we'll just build a sturdier, more stylish home together!"
+        ],
+        [
+          "You got through the shock of a sudden mishap, or something you'd built collapsing. That was really scary, but standing back up makes you incredibly strong, chirp!",
+          "An unexpected change shook your old assumptions to the ground. It was tough, but you didn't cling to the old — facing forward made you a hero, chirp!",
+          "You survived a shocking storm that struck like lightning, making it all the way here. The snow fairies can't stop applauding your overwhelming survival strength, chirp!"
+        ],
+        [
+          "Old assumptions or unnecessary rules are breaking apart right now, chirp. On the cleared ground, you can rebuild a sturdier, warmer foundation exactly as you want it!",
+          "There might be an unexpected turn of events, but it's a big release helping you jump to the next level, chirp. The old cage is broken — spread your wings and fly!",
+          "A chance to be freed from a relationship or job you were forcing yourself to maintain, chirp. The collapse is the universe's way of gifting you wonderful new freedom!"
+        ],
+        [
+          "The view opens up bright, and worries that felt heavy disappear in an instant — a big release is waiting, chirp! Dash down a clear, happy road with nothing in your way!",
+          "The cramped world that once confined you fully collapses, letting you escape to a surprisingly wide, free new world, chirp! From here, you get to enjoy the sky by your own rules.",
+          "Old ways of thinking crumble, sparking a brilliant flash of insight or breakthrough, chirp! The situation turns around in an instant, bringing a stunning, happy comeback."
+        ]
+      ]
+    },
+    {
+      title: "XVII. The Star",
+            image: "images/017.webp",
+      messages: [
+        [
+          "A sparkling star of hope is glowing over your future! The dream or wish you want to come true is never impossible. The snow fairies are gathering starlight from the night sky to beautifully light your path.",
+          "Whisper your pure \"I hope this happens\" wish softly to the stars, chirp. You're connected to the whole universe today, so your sparkling wish will surely reach where it needs to go!",
+          "Today's an amazing day for inspiration, chirp! Keep your clear eyes fixed on the ideal future you imagine, and miracles will naturally gather your way!"
+        ],
+        [
+          "Even in the dark, you kept looking up at the stars without giving up hope. That pure, believing heart is wrapping around you now as beautiful light, chirp.",
+          "No matter how hard the days, you never let the \"flame of hope\" in your heart go out. The stars themselves are moved by your persistent belief, chirp!",
+          "You held your ideals high, believed in your own talent and inner sparkle, and kept picturing a beautiful future one small step at a time. That sparkling dream energy is protecting you now, chirp!"
+        ],
+        [
+          "Your heart is filled with beautiful, hopeful light right now, chirp. Your dream isn't out of reach at all. Believe in yourself and keep moving forward with that sparkle.",
+          "Your pure individuality and talent are captivating everyone like a bright star in the night sky, chirp. Don't hold back — show that beauty proudly, and everyone will feel happier!",
+          "A pure, beautiful flash of inspiration is coming down to you, chirp. Turn every worry to stardust and send it back to the sky — breathe in only exciting hopes!"
+        ],
+        [
+          "The dream or goal you've been wishing for really takes shape right before you, chirp! Your days start sparkling like magic, and wonderful, hope-filled days begin.",
+          "Your unique talent and charm get discovered by the world, and a future where you shine as someone admired is waiting, chirp! You'll be invited to the stage of your dreams!",
+          "The darkness fully ends, and the brightest star of hope appears right above you, chirp. With not a trace of doubt left, blissful days where you're simply excited about your future await!"
+        ]
+      ]
+    },
+    {
+      title: "XVIII. The Moon",
+            image: "images/018.webp",
+      messages: [
+        [
+          "If not being able to see what's ahead makes you a little uneasy, that's just proof of your rich imagination. The fog always clears eventually, and the warm sun comes out. The snow fairies are quietly watching over you in the moonlight, so rest easy and sleep well.",
+          "When you don't know what's right, it's okay not to force a clear black-and-white answer, chirp. Just savor this dreamy, moonlit night as \"one of those days.\"",
+          "Today's a mysterious day where your sensitivity and inspiration run deep, chirp. In your dreams, your true heart will whisper a very gentle message!"
+        ],
+        [
+          "You walked through the fog of invisible anxiety and murky worry, feeling your way forward with real effort. That must have been so scary. I'm giving you a big hug for continuing on, chirp.",
+          "Even in an uncertain situation, you trusted your intuition and quietly faced your fears while moving forward. A heartfelt round of applause for your steady spirit and deep kindness, chirp!",
+          "Without being fooled by lies or deception, you sensitively caught the uneasy feeling in your heart and carefully avoided danger. That delicate sense of protection is truly wonderful, chirp!"
+        ],
+        [
+          "This might be a time when your heart sways more easily, but that's simply because it's sensitive and gentle, chirp. No need to force clarity — just relax under the moonlight and you'll be fine.",
+          "Instead of spending energy on anxious imagining, enjoy a strange dream or some rich, imaginative art today. Your creative sensitivity is deepening — treat yourself, chirp.",
+          "No matter how long the fog lasts, the snow fairies are quietly watching over you in the moonlight, so it's okay. Quietly trust the \"light of truth\" inside your heart and get through the night, chirp."
+        ],
+        [
+          "The fog of murky worry clears away smoothly, and a bright morning arrives where the path ahead is clear, chirp! A day when you smile and say \"oh, I didn't need to worry at all!\" is almost here.",
+          "Whatever was deceiving you, or a hidden problem, gets revealed cleanly, and a satisfying truth comes to light, chirp. The lies vanish, leaving wonderful, worry-free days ahead!",
+          "The night of doubt and worry fully lifts, and a wonderful, confident \"this is it!\" moment arrives with brilliant sunlight, chirp. A most comfortable future, filled with 100% peace of mind, awaits!"
+        ]
+      ]
+    },
+    {
+      title: "XIX. The Sun",
+            image: "images/019.webp",
+      messages: [
+        [
+          "An absolute, no-doubt-about-it lucky day! Energy and joy fill you completely — the brightest, most sparkling day! Your smile is warming up everyone around you. Let's have a blast today with the snow fairies!",
+          "Today you're the sun itself, chirp! Everything you try goes well, and your innocent, joyful voice blows away any gloom around you in an instant! Get ready to play, chirp!",
+          "A hugely successful, deeply satisfying, energetic day is guaranteed, chirp! Have fun like a kid again and jump straight into anything exciting — happiness will only grow bigger!"
+        ],
+        [
+          "With your bright smile and honest heart, you've warmed up so many people around you. Thank you for always giving off that sunny, warm energy, chirp!",
+          "No matter the difficulty or darkness, you always found bright hope and kept moving forward while lighting the way for others. The fairies are in awe of your vitality, chirp!",
+          "You cherished your innocent curiosity and pure smile, believing straightforwardly in your own potential and continuing to challenge yourself. That purity you protected is your dazzling charm today, chirp!"
+        ],
+        [
+          "Without holding back what you want, you're brimming with confidence and vitality, sparkling brightly right now, chirp! There's nothing to fear — enjoy what you love to the fullest, your way!",
+          "A sunlike bright light is shining down on you as the star of the show, chirp. Dry out your worries in the sun and let them vanish! Warm the whole world with your glow!",
+          "A day of deep satisfaction, big success, and full-hearted laughter, chirp! Toss aside any holding back — frolic under the sun. You deserve unconditional love and to shine!"
+        ],
+        [
+          "A bright light is streaming endlessly onto your path ahead, chirp. A future full of success and warm celebration with those around you is coming!",
+          "All your past effort blooms into one perfect, glorious flower, chirp. The spotlight is yours, and your finest, most radiant moment is arriving — sit back and enjoy it!",
+          "The best kind of blessing, bright relationships, and success are promised, filling your heart with warmth. The snow fairies will scatter petals and sing to celebrate your radiant future, chirp!"
+        ]
+      ]
+    },
+    {
+      title: "XX. Judgement",
+            image: "images/020.webp",
+      messages: [
+        [
+          "A moment of revival, where something you'd almost given up on, or all your past effort, gets beautifully rewarded! You'll feel truly proud, thinking \"I'm glad I stuck with this.\" The snow fairies are blowing celebration trumpets to welcome your fresh start.",
+          "A miraculous turnaround moment has arrived! Something you thought was hopeless comes roaring back with surprisingly good news, chirp. So glad you didn't give up!",
+          "A moment where your heart suddenly clicks \"this is it!\" arrives, chirp. All the pieces of the puzzle connect, and you can spread your wings again with fresh determination — a truly moving day!"
+        ],
+        [
+          "Even something you once thought was over, you kept quietly nurturing in your heart. That refusal to give up is about to summon a wonderful little miracle, chirp!",
+          "You turned past failures and frustrations into fuel for growth and inner strength, standing back up. We're deeply moved by your unbreakable \"comeback spirit,\" chirp!",
+          "You never forgot a precious promise or a sleeping talent, patiently waiting and believing your chance would come. Your persistence is sounding a wonderful trumpet right now, chirp!"
+        ],
+        [
+          "A trumpet of triumphant comeback is sounding for you right now, chirp! Energy or chances you thought were lost are rushing back. Stand tall and receive this happy revival.",
+          "A moment arrives where you can truly forgive and affirm your own life, saying \"this is who I am,\" chirp. Like an alarm going off, your soul wakes up to the path it's meant to walk!",
+          "Something you loved long ago, or a wonderful bond that faded, comes back to hold your hand tightly at just the right time. It's time to fully enjoy reunion and a second try, chirp!"
+        ],
+        [
+          "A moment of deep joy — \"I'm so glad I kept going, chirp!\" — a touching happy ending and fresh start await. Get ready for news so good it feels miraculous!",
+          "Long-held worries or unrewarded effort suddenly blossom into a wonderful grand finale, chirp! Angels of blessing will call your name and welcome you with applause.",
+          "A dream you'd given up on gets breathed back to life, entering a perfect route to success this time, chirp. A truly moving \"real beginning\" for the true you is waiting!"
+        ]
+      ]
+    },
+    {
+      title: "XXI. The World",
+            image: "images/021.webp",
+      messages: [
+        [
+          "Everything comes together in perfect harmony — the gateway to a happy ending and a beautiful new world. Feel proud of everything you've been through, and keep smiling. The snow fairies are weaving a beautiful celebration wreath and dancing to honor your happiness. Have the best day!",
+          "Congratulations, chirp! Today is the happy-ending day of your story! Every piece clicks perfectly into place, wrapping you in complete satisfaction and peace. You're amazing, chirp!",
+          "There's nothing left to hold back, and nothing missing, chirp! Just smile and savor the happiness you already have, spreading that happy glow to the whole world — everything is already perfect!"
+        ],
+        [
+          "You experienced every joy and sorrow along the way and completed one beautiful story. The path you walked was truly perfect, beautiful, and precious, chirp.",
+          "You overcame difficulty and walls one by one, beautifully, building your own wonderful world. Your patience and rich, loving journey is a miracle of the whole universe, chirp! Well done, chirp!",
+          "You never gave up along the way, protecting your own world all the way to a happy finish line. For following through on your word, here's a celebration flower crown!"
+        ],
+        [
+          "Right now you're in the most fulfilled state possible, chirp. Nothing is missing, so savor today's happiness fully and spread that happy glow with a full smile!",
+          "All the pieces have clicked perfectly into place, forming a beautiful circle of peace around you, chirp. Relax deeply and stroll through your own ideal little paradise!",
+          "The place you're in has become an amazing power spot right now, chirp. Your smile is calling perfect harmony, wrapping everyone around you in happiness too!"
+        ],
+        [
+          "Your very own \"perfect paradise\" is spreading out before you, chirp! Worries clear completely, and every puzzle piece clicks into place for an unmatched future of happiness and peace.",
+          "Every theme of your life reaches a wonderful completion, and the curtain rises on your next big adventure, chirp. A deeply satisfying future of lifelong happiness and peace is promised!",
+          "A \"golden age\" arrives where you're loved everywhere you go, succeed at everything you try, and are filled with the greatest joy, chirp! All the snow fairies will hug you in celebration of your radiant success!"
+        ]
+      ]
+    }
+  ];
+
+  let currentMode = 'one';
+  let isOneFlipped = false;
+  let threeCardsState = [
+    { flipped: false, card: null, selectedMessageText: null },
+    { flipped: false, card: null, selectedMessageText: null },
+    { flipped: false, card: null, selectedMessageText: null }
+  ];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setupFrontBackFaces();
+    prepareCards();
+  });
+
+  function setupFrontBackFaces() {
+    // Checks that the card-back image (ura001) is set correctly.
+    // Background is handled by CSS, so JS only logs a minimal confirmation here.
+    console.log("Card back image (ura001) has been set.");
+  }
+
+  function prepareCards() {
+    const randomIdx = Math.floor(Math.random() * cards.length);
+    window.selectedOneCard = cards[randomIdx];
+
+    let shuffled = [...cards].sort(() => 0.5 - Math.random());
+    threeCardsState[0].card = shuffled[0];
+    threeCardsState[1].card = shuffled[1];
+    threeCardsState[2].card = shuffled[2];
+  }
+
+  function switchMode(mode) {
+    if (currentMode === mode) return;
+    currentMode = mode;
+    
+    document.getElementById('btnModeOne').classList.toggle('active', mode === 'one');
+    document.getElementById('btnModeThree').classList.toggle('active', mode === 'three');
+    
+    document.getElementById('singleCardArea').style.display = mode === 'one' ? 'block' : 'none';
+    document.getElementById('threeCardsArea').style.display = mode === 'three' ? 'flex' : 'none';
+    
+    resetAll();
+  }
+
+  function flipSingleCard() {
+    if (isOneFlipped) return;
+    isOneFlipped = true;
+    
+    const cardData = window.selectedOneCard;
+    
+    // No auto-generated SVGs — just simple local image assets (e.g. 000.webp).
+    const fallbackHTML = `
+      <div class="fallback-card-content" id="oneCardFallback">
+        <div class="fallback-icon">❄️</div>
+        <div class="fallback-title">${cardData.title}</div>
+        <div class="fallback-subtext">Loading your card…✨</div>
+      </div>
+    `;
+    
+    const imgHTML = `
+      <img src="${cardData.image}" alt="${cardData.title}" 
+           onerror="handleImageError(this, 'oneCardFallback')" 
+           onload="handleImageLoad(this, 'oneCardFallback')"
+           id="oneCardImg"
+           style="display:none; width:100%; height:100%;">
+    `;
+    
+    document.getElementById('oneCardResult').innerHTML = fallbackHTML + imgHTML;
+    document.getElementById('oneCard').classList.add('flipped');
+    document.getElementById('instruction').innerText = "A Message For You Today ❄️✨";
+    
+    const subIdx = Math.floor(Math.random() * 3);
+    const selectedMessage = cardData.messages[0][subIdx];
+    
+    setTimeout(() => {
+      const container = document.getElementById('resultItemsContainer');
+      container.innerHTML = `
+        <div class="result-item">
+          <div class="res-badge">Today's Card</div>
+          <h2 class="res-title">${cardData.title}</h2>
+          <p class="res-message">${selectedMessage}</p>
+        </div>
+      `;
+      
+      const resultBox = document.getElementById('resultBox');
+      resultBox.classList.add('show');
+      document.getElementById('resetBtn').style.display = 'inline-block';
+      document.getElementById('pdfCtaMini').style.display = 'block';
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 450);
+  }
+
+  function flipThreeCard(index) {
+    if (threeCardsState[index].flipped) return;
+    threeCardsState[index].flipped = true;
+    
+    const state = threeCardsState[index];
+    const cardData = state.card;
+    const positionLabels = ["Past", "Present", "Future"];
+    const positionLabel = positionLabels[index];
+    
+    // Simple, cute placeholder text while the image loads
+    const fallbackHTML = `
+      <div class="fallback-card-content" id="threeCardFallback_${index}">
+        <div class="fallback-icon">❄️</div>
+        <div class="fallback-title">${cardData.title}</div>
+        <div class="fallback-subtext">For your ${positionLabel}✨</div>
+      </div>
+    `;
+    
+    const imgHTML = `
+      <img src="${cardData.image}" alt="${cardData.title}" 
+           onerror="handleImageError(this, 'threeCardFallback_${index}')" 
+           onload="handleImageLoad(this, 'threeCardFallback_${index}')"
+           id="threeCardImg_${index}"
+           style="display:none; width:100%; height:100%;">
+    `;
+    
+    document.getElementById('threeCardResult' + index).innerHTML = fallbackHTML + imgHTML;
+    document.getElementById('threeCard' + index).classList.add('flipped');
+    
+    renderThreeCardsResult();
+  }
+
+  function renderThreeCardsResult() {
+    const container = document.getElementById('resultItemsContainer');
+    let htmlContent = '';
+    const positionLabels = ["Past (Your Journey So Far)", "Present (For You Right Now)", "Future (Happiness Ahead)"];
+    
+    let flippedCount = 0;
+    
+    for (let i = 0; i < 3; i++) {
+      if (threeCardsState[i].flipped) {
+        flippedCount++;
+        const cardData = threeCardsState[i].card;
+        const msgIndex = i + 1; 
+        
+        if (!threeCardsState[i].selectedMessageText) {
+          const subIdx = Math.floor(Math.random() * 3);
+          threeCardsState[i].selectedMessageText = cardData.messages[msgIndex][subIdx];
+        }
+        
+        htmlContent += `
+          <div class="result-item">
+            <div class="res-badge" style="background-color: #8caec6;">${positionLabels[i]}</div>
+            <h2 class="res-title">${cardData.title}</h2>
+            <p class="res-message">${threeCardsState[i].selectedMessageText}</p>
+          </div>
+        `;
+      }
+    }
+    
+    if (flippedCount > 0) {
+      container.innerHTML = htmlContent;
+      const resultBox = document.getElementById('resultBox');
+      resultBox.classList.add('show');
+      
+      if (flippedCount === 3) {
+        document.getElementById('instruction').innerText = "Past, present, future — all embraced with love! ❄️✨";
+        document.getElementById('resetBtn').style.display = 'inline-block';
+        document.getElementById('pdfCtaMini').style.display = 'block';
+      } else {
+        document.getElementById('instruction').innerText = "Flip the rest of your cards!";
+      }
+      
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // Once the image loads successfully, show the img tag and hide the loading placeholder.
+  function handleImageLoad(img, fallbackId) {
+    img.style.display = 'block';
+    const fallbackDiv = document.getElementById(fallbackId);
+    if (fallbackDiv) {
+      fallbackDiv.style.opacity = '0';
+      setTimeout(() => { fallbackDiv.style.display = 'none'; }, 200);
+    }
+  }
+
+  // If an image file is missing, show a clean fallback instead of an error icon.
+  function handleImageError(img, fallbackId) {
+    img.style.display = 'none';
+    const fallbackDiv = document.getElementById(fallbackId);
+    if (fallbackDiv) {
+      fallbackDiv.style.display = 'flex';
+      fallbackDiv.style.opacity = '1';
+    }
+  }
+
+  function resetAll() {
+    isOneFlipped = false;
+    threeCardsState = [
+      { flipped: false, card: null, selectedMessageText: null },
+      { flipped: false, card: null, selectedMessageText: null },
+      { flipped: false, card: null, selectedMessageText: null }
+    ];
+    
+    document.getElementById('instruction').innerText = "Tap a card to begin";
+    document.getElementById('resultBox').classList.remove('show');
+    document.getElementById('resetBtn').style.display = 'none';
+    document.getElementById('pdfCtaMini').style.display = 'none';
+    
+    const oneCard = document.getElementById('oneCard');
+    oneCard.classList.remove('flipped');
+    
+    for (let i = 0; i < 3; i++) {
+      const threeCard = document.getElementById('threeCard' + i);
+      if (threeCard) {
+        threeCard.classList.remove('flipped');
+      }
+    }
+    
+    setupFrontBackFaces();
+    prepareCards();
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snow Fairy Tarot - Major Arcana Guidebook (English)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #fcfbfa;
+      --card-bg: #ffffff;
+      --primary-color: #6b708d;
+      --accent-color: #d8a7b1;
+      --soft-border: #e6dadf;
+      --text-dark: #4a4a5a;
+      --text-muted: #7a7a8c;
+      --gold-accent: #c9a96e;
+      --pastel-blue: #edf2f8;
+      --pastel-pink: #fdf0f3;
+      --pastel-green: #f0f7f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #eef1f5;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .no-print-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .no-print-bar h1 {
+      font-size: 1.1rem;
+      color: var(--primary-color);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .print-btn {
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(216, 167, 177, 0.4);
+    }
+
+    .print-btn:hover {
+      background: #c896a1;
+      transform: translateY(-1px);
+    }
+
+    .page-container {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding-bottom: 50px;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--bg-color);
+      padding: 12mm 14mm;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'Cormorant Garamond', serif;
+      z-index: 10;
+    }
+
+    /* Page 1 Cover Styles */
+    .page-1-cover {
+      padding: 10mm 12mm !important;
+      background: radial-gradient(circle at center, #ffffff 0%, #f7f3f5 100%) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      height: 100% !important;
+      overflow: hidden !important;
+    }
+
+    .page-1-top {
+      flex-shrink: 0;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 4px 18px;
+      background: var(--pastel-pink);
+      border: 1px solid var(--soft-border);
+      border-radius: 15px;
+      font-size: 0.75rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .cover-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      letter-spacing: 1.5px;
+      line-height: 1.1;
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .page-1-mid {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .page-1-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(107, 112, 141, 0.18);
+    }
+
+    .page-1-bottom {
+      flex-shrink: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .cover-subtitle {
+      font-size: 1.35rem;
+      color: var(--accent-color);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .cover-description {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+      max-width: 90%;
+      line-height: 1.45;
+    }
+
+    .cover-brand-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-top: 2px;
+    }
+
+    /* Clean Page Wrapper for Artbook Pages */
+    .pure-page-inner {
+      height: 100%;
+      padding: 12mm 16mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff; 
+      /* No borders, no gradients, pure book page */
+    }
+
+    /* --- PAGE 2: WELCOME (Intro) --- */
+    .artbook-intro-page {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .intro-eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: var(--gold-accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .artbook-intro-page h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    .intro-divider {
+      font-size: 1rem;
+      color: var(--accent-color);
+      letter-spacing: 8px;
+      margin: 24px 0 32px 0;
+    }
+
+    .intro-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .intro-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--primary-color);
+      margin-bottom: 32px;
+      max-width: 85%;
+    }
+
+    .intro-body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+      text-align: justify;
+      max-width: 90%;
+      margin-bottom: 16px;
+    }
+
+    .intro-closing {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      color: var(--primary-color);
+      font-style: italic;
+      margin-top: auto;
+      padding-top: 30px;
+    }
+
+
+    /* --- PAGE 3: HOW TO BEGIN (Ritual) --- */
+    .ritual-page {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .ritual-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .ritual-eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: var(--gold-accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ritual-page h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .ritual-page p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .ritual-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 30px;
+      flex: 1;
+      padding: 0 10px;
+    }
+
+    .ritual-step {
+      position: relative;
+      padding-top: 15px; /* Creates space for absolute number */
+    }
+
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: rgba(201, 169, 110, 0.12); /* Extremely faint giant gold */
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      z-index: 1;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .ritual-step h2 {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .ritual-step p {
+      position: relative;
+      z-index: 2;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      font-style: normal;
+    }
+
+    .ritual-footer {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--primary-color);
+      border-top: 1px solid var(--soft-border);
+      padding-top: 24px;
+      margin-top: 20px;
+    }
+
+
+    /* --- PAGE 26: ENDING (Thank You) --- */
+    .artbook-ending-page {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .ending-top {
+      color: var(--accent-color);
+      font-size: 1.1rem;
+      letter-spacing: 8px;
+      margin-bottom: 30px;
+    }
+
+    .ending-main {
+      margin-bottom: 40px;
+    }
+
+    .ending-eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: var(--gold-accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .artbook-ending-page h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .ending-poem {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      line-height: 1.8;
+      font-style: italic;
+      color: var(--primary-color);
+    }
+
+    .ending-reflection {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .ending-reflection p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+      font-style: italic;
+      max-width: 80%;
+    }
+
+    .ending-cta {
+      border-top: 1px solid var(--soft-border);
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .ending-cta p {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    .ending-cta a {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 32px;
+      background: var(--primary-color);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: background 0.3s ease;
+    }
+
+    .ending-cta a:hover {
+      background: #585b73;
+    }
+
+    .ending-signature {
+      margin-top: 35px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      color: var(--gold-accent);
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .artbook-layout {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      padding: 12px 24px !important;
+      background: #ffffff !important; 
+      border: 1px solid var(--soft-border) !important;
+    }
+
+    .artbook-header {
+      flex: 0 0 auto;
+      text-align: center;
+      margin-bottom: 2.5%;
+    }
+
+    .artbook-num {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+    }
+
+    .artbook-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--primary-color);
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .artbook-image-stage {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45%; 
+      margin-bottom: 3.5%;
+      overflow: hidden;
+    }
+
+    .artbook-card-img {
+      max-height: 100%;
+      max-width: 100%;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 32px rgba(107, 112, 141, 0.16);
+    }
+
+    .artbook-text-zone {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .artbook-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      margin-bottom: 4px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--soft-border);
+      padding-bottom: 2px;
+    }
+
+    .artbook-p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .artbook-p:last-child {
+      margin-bottom: 0;
+    }
+
+    .artbook-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .artbook-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .artbook-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.78rem;
+      line-height: 1.38;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .artbook-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--accent-color);
+      font-size: 0.7rem;
+    }
+
+    .artbook-notes-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .artbook-note {
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .artbook-note-pink {
+      background-color: var(--pastel-pink);
+      border-left: 3.5px solid var(--accent-color);
+    }
+
+    .artbook-note-blue {
+      background-color: var(--pastel-blue);
+      border-left: 3.5px solid #8ba8cd;
+    }
+
+    .artbook-note-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 3px;
+    }
+
+    .artbook-note-text {
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--text-dark);
+      margin-bottom: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0 !important;
+    }
+
+    @media print {
+      *, *:before, *:after {
+        box-sizing: border-box !important;
+      }
+
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+
+      .no-print-bar {
+        display: none !important;
+      }
+
+      .page-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 296.5mm !important;
+        max-height: 296.5mm !important;
+        padding: 12mm 14mm !important;
+        border-radius: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+      }
+
+      .page:last-child, .page:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .page.page-1-cover {
+        padding: 10mm 12mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <h1>❄️ Snow Fairy Tarot - Official English PDF Guide</h1>
+    <button class="print-btn" onclick="window.print()">🖨️ Print or Save as PDF</button>
+  </div>
+
+  <div class="page-container">
+
+    <div class="page page-1-cover">
+      <div class="page-1-top">
+        <span class="cover-badge">✨ DIGITAL GUIDEBOOK ✨</span>
+        <h1 class="cover-title">Snow Fairy Tarot</h1>
+      </div>
+
+      <div class="page-1-mid">
+        <img src="ura001.png" alt="Snow Fairy Tarot Cover Artwork" class="page-1-img">
+      </div>
+
+      <div class="page-1-bottom">
+        <div class="cover-subtitle">A Gentle Guide to the 22 Major Arcana</div>
+        <p class="cover-description">
+          A soft and uplifting journey through hope, self-reflection, and everyday magic.
+        </p>
+        <div class="cover-brand-tag">
+          <span>❄️ Created with love in Japan 🕊️</span>
+        </div>
+      </div>
+
+      <div class="page-number">1</div>
+    </div>
+
+    <div class="page">
+      <div class="pure-page-inner">
+        <section class="artbook-intro-page">
+          
+          <div class="intro-main">
+            <div class="intro-eyebrow">A LITTLE MOMENT OF MAGIC</div>
+            <h1>Welcome to Snow Fairy Tarot</h1>
+            
+            <div class="intro-divider">✦ ❄ ✦</div>
+            
+            <p class="intro-lead">
+              Sometimes, all we need is a quiet moment<br>
+              to listen to what is already within us.
+            </p>
+
+            <p class="intro-body">
+              This deck was born from a simple wish: to create a peaceful space free from complex terminology or the rigid pressure of "predicting the future." I wanted everyone to enjoy the pure, gentle excitement of turning over a card.
+            </p>
+            <p class="intro-body">
+              Snow Fairy Tarot is a gentle journey through the 22 Major Arcana — created to bring a little more warmth, curiosity, and hope to your day. The short messages in our free app offer quick comfort, but this guidebook invites you to spend a little more time reflecting on what each card means, and how it beautifully mirrors your present self.
+            </p>
+            <p class="intro-body">
+              You don't need to read this just once and finish it. A word that didn't resonate today might land softly in your heart six months from now. Keep this guide nearby, opening it whenever you need a moment of gentle reflection.
+            </p>
+          </div>
+
+          <div class="intro-closing">
+            Take a breath.<br>
+            Choose a card.<br>
+            See what speaks to you.
+          </div>
+
+        </section>
+      </div>
+      <div class="page-number">2</div>
+    </div>
+
+    <div class="page">
+      <div class="pure-page-inner">
+        <section class="ritual-page">
+          
+          <header class="ritual-header">
+            <div class="ritual-eyebrow">A GENTLE RITUAL</div>
+            <h1>How to Begin</h1>
+            <p>There is no perfect way to read the cards.</p>
+          </header>
+
+          <div class="ritual-steps">
+            
+            <article class="ritual-step">
+              <span class="step-number">01</span>
+              <h2>Pause</h2>
+              <p>Take a quiet moment for yourself. Reading sequentially or picking randomly—both are wonderful paths.</p>
+            </article>
+
+            <article class="ritual-step">
+              <span class="step-number">02</span>
+              <h2>Ask</h2>
+              <p>Hold a question or feeling in your heart. Consult the specific page after pulling a card on the free app.</p>
+            </article>
+
+            <article class="ritual-step">
+              <span class="step-number">03</span>
+              <h2>Draw</h2>
+              <p>Choose the card that calls to you. Opening a page simply because it caught your eye is a beautiful instinct.</p>
+            </article>
+
+            <article class="ritual-step">
+              <span class="step-number">04</span>
+              <h2>Look</h2>
+              <p>Notice the image before reading the meaning. Don't worry about being "accurate" or testing right from wrong.</p>
+            </article>
+
+            <article class="ritual-step">
+              <span class="step-number">05</span>
+              <h2>Reflect</h2>
+              <p>Think about what the message brings to mind. Finding even one phrase that feels close right now is enough.</p>
+            </article>
+
+            <article class="ritual-step">
+              <span class="step-number">06</span>
+              <h2>Carry</h2>
+              <p>Take one small thought with you into the day. You don't need answers immediately; allow time for the words to land.</p>
+            </article>
+
+          </div>
+
+          <footer class="ritual-footer">
+            Your intuition does not need to be loud to be heard.
+          </footer>
+
+        </section>
+      </div>
+      <div class="page-number">3</div>
+    </div>
+
+    <!-- Page 4: 0 The Fool -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">0 · THE FOOL</div>
+          <h2 class="artbook-title">The Fool</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="000.webp" alt="0 The Fool" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Fool" marks the very beginning of the Major Arcana journey. It is depicted as standing at the edge of a cliff, holding nothing, yet stepping forward fearlessly.</p>
+            <p class="artbook-p">The Snow Fairy Tarot interprets it like this: <em>"Precisely because you don't know everything yet, you can take a step forward with a fresh, open heart."</em></p>
+            <p class="artbook-p">You don't need perfect preparation to start. The Fool is a gentle permission slip for that very first step.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are hesitating to start something new.</li>
+                <li>You feel stuck, thinking, "Maybe it's still too early."</li>
+                <li>Fear of making mistakes is keeping you from moving forward.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">"Not knowing" is not a weakness, but lightness. It is the quiet hope that you can draw any story you like on a blank page.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">What are you currently hesitating about? If you were to start without needing it to be perfect, what would that first step look like?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">4</div>
+    </div>
+
+    <!-- Page 5: I The Magician -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">I · THE MAGICIAN</div>
+          <h2 class="artbook-title">The Magician</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="001.webp" alt="I The Magician" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Magician" is depicted with tools on a table, ready to create something new. Traditionally, it means "talent," "action," and "the power of beginnings."</p>
+            <p class="artbook-p">The Snow Fairy Tarot receives this as: <em>"Everything you need is already within you."</em></p>
+            <p class="artbook-p">There is no need to wait for special talents or ideal conditions. With the ideas you hold right now and the small tools you already have, you are completely ready to take a step.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You want to begin something new.</li>
+                <li>You lose confidence before trying, thinking, "I'm not ready yet."</li>
+                <li>You have ideas but find it hard to start moving.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Rather than waiting for perfect tools, try starting with what you have right now. That single step will teach you more than you expect.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">What strengths or possibilities might already exist within you that you haven't fully noticed yet?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">5</div>
+    </div>
+
+    <!-- Page 6: II The High Priestess -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">II · THE HIGH PRIESTESS</div>
+          <h2 class="artbook-title">The High Priestess</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="002.webp" alt="II The High Priestess" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The High Priestess" sits quietly, gently holding a book in silence. Traditionally, it signifies "intuition," "inner wisdom," and "hidden truth."</p>
+            <p class="artbook-p">The Snow Fairy Tarot interprets this as: <em>"Even if you haven't spoken it aloud, you already know the answer inside."</em></p>
+            <p class="artbook-p">When you feel swayed by outside opinions or noise, pause and listen quietly to your inner senses. There is no need to rush to find an answer.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You feel unsettled worrying about what others think.</li>
+                <li>You have a feeling that "this is right" but can't put it into words.</li>
+                <li>You need quiet time alone to reflect.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't need to hurry to find the answer. If you wait quietly, the answer within you will naturally reveal itself.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Before relying on someone else's opinion, how do you truly feel deep down inside?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">6</div>
+    </div>
+
+    <!-- Page 7: III The Empress -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">III · THE EMPRESS</div>
+          <h2 class="artbook-title">The Empress</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="003.webp" alt="III The Empress" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Empress" is depicted relaxing amidst a bountiful harvest. Traditionally, she represents "abundance," "love," and "fulfillment."</p>
+            <p class="artbook-p">The Snow Fairy Tarot gently tells you: <em>"Even without trying so hard, you are already fulfilled."</em></p>
+            <p class="artbook-p">While striving is important, this card invites you to first notice the love and abundance already present around you. Allowing yourself to receive is also a wonderful strength.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You've been trying so hard you forgot to care for yourself.</li>
+                <li>You feel tired from the feeling that "it's still not enough."</li>
+                <li>You find it difficult to simply accept kindness from others.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Before telling yourself you must try harder, look at what you already have. You will find there is already plenty of abundance.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Have you been telling yourself "I'm not enough" recently? What is something you already have that you can feel is enough?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">7</div>
+    </div>
+
+    <!-- Page 8: IV The Emperor -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">IV · THE EMPEROR</div>
+          <h2 class="artbook-title">The Emperor</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="004.webp" alt="IV The Emperor" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Emperor" sits firmly on a throne with an unwavering stance. Traditionally, he means "strong will," "order," and "responsibility."</p>
+            <p class="artbook-p">The Snow Fairy Tarot interprets this as: <em>"You are allowed to stand firmly by what you have decided."</em></p>
+            <p class="artbook-p">Moving forward with your own principles without being swayed can sometimes feel lonely. Yet, that inner strength is proof of the solid foundation you have built.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are making a decision and taking responsibility for it.</li>
+                <li>You want to stick to your will without being swayed by others.</li>
+                <li>You want to re-establish your own solid foundation.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't need anyone's permission to stick to your decision. Your own will is your greatest support.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If there is a decision you want to make purely based on your own will, without asking permission, what is it?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">8</div>
+    </div>
+
+    <!-- Page 9: V The Hierophant -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">V · THE HIEROPHANT</div>
+          <h2 class="artbook-title">The Hierophant</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="005.webp" alt="V The Hierophant" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Hierophant" is depicted as one who imparts teachings. Traditionally, it means "trust," "tradition," and "guidance."</p>
+            <p class="artbook-p">The Snow Fairy Tarot receives this as: <em>"You don't have to carry it all alone; you can lean on others."</em></p>
+            <p class="artbook-p">You don't have to solve everything by yourself. Honestly relying on people you trust or the wisdom gained from experience is a wonderful choice.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are hesitating to ask someone for advice.</li>
+                <li>You feel a desire to pass on what you have experienced.</li>
+                <li>You want to deeply cherish connections built on trust.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Asking for help is not a weakness. Being able to support each other is one of your strengths.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Among the things you are holding onto alone, is there something you could gently try relying on someone else for?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">9</div>
+    </div>
+
+    <!-- Page 10: VI The Lovers -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">VI · THE LOVERS</div>
+          <h2 class="artbook-title">The Lovers</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="006.webp" alt="VI The Lovers" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Lovers" is depicted as two figures connecting their hearts. Traditionally, it means "choice," "harmony," and "heartfelt connection."</p>
+            <p class="artbook-p">The Snow Fairy Tarot interprets this as: <em>"Feel free to simply choose the path that makes your heart flutter."</em></p>
+            <p class="artbook-p">When making a choice, instead of judging by logic or correctness, cherish the feeling of "this feels good" or "I like this." That honesty will guide you to your most natural path.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are hesitating between choices, unable to decide.</li>
+                <li>You want to nurture a relationship with someone more deeply.</li>
+                <li>You want to express your feelings of "liking" something honestly.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Try choosing based on comfort rather than correctness. That flutter in your heart is a small guidepost just for you.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If you were to choose based on what feels comfortable rather than what is right, which would you want to choose right now?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">10</div>
+    </div>
+
+    <!-- Page 11: VII The Chariot -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">VII · THE CHARIOT</div>
+          <h2 class="artbook-title">The Chariot</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="007.webp" alt="VII The Chariot" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Chariot" is depicted riding forward with momentum. Traditionally, it means "breakthrough," "victory," and "moving forward."</p>
+            <p class="artbook-p">The Snow Fairy Tarot receives this as: <em>"This is the moment to move straight ahead without hesitation."</em></p>
+            <p class="artbook-p">Rather than overthinking and hesitating, use your current momentum to move forward. Even if the path is bumpy, that driving force will carry you to your destination.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You want to rush toward your goal all at once.</li>
+                <li>You want to shake off hesitation and take action.</li>
+                <li>You feel you can overcome difficulties with pure momentum.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't have to wait for all conditions to be perfect. Trust your current momentum and try moving straight ahead.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If you are hesitating by overthinking, what would happen if you just moved forward with your current momentum?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">11</div>
+    </div>
+
+    <!-- Page 12: VIII Strength -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">VIII · STRENGTH</div>
+          <h2 class="artbook-title">Strength</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="008.webp" alt="VIII Strength" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"Strength" is depicted gently lingering beside a fierce beast. Traditionally, it means "inner strength," "patience," and "overcoming through gentleness."</p>
+            <p class="artbook-p">The Snow Fairy Tarot interprets this as: <em>"A flexible strength that doesn't rely on force."</em></p>
+            <p class="artbook-p">Instead of clashing head-on with emotions or difficulties to suppress them, gently accept them as you face them. That softness is actually the most profound form of strength.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are trying to suppress anxiety or frustration by force.</li>
+                <li>You are quietly holding on while waiting for results.</li>
+                <li>You realize what you thought was a weakness hides true strength.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't have to force yourself to fight to be strong. Accepting things gently is also a true form of strength.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If there is an emotion you are trying to suppress by force, what words could you offer if you tried to gently accept it instead?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">12</div>
+    </div>
+
+    <!-- Page 13: IX The Hermit -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">IX · THE HERMIT</div>
+          <h2 class="artbook-title">The Hermit</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="009.webp" alt="IX The Hermit" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Hermit" walks alone, guided only by the quiet light of a lantern. Traditionally, it means "introspection," "solitude," and "quiet wisdom."</p>
+            <p class="artbook-p">The Snow Fairy Tarot receives this as: <em>"Time spent alone will bring you the answer."</em></p>
+            <p class="artbook-p">Stepping away from outside voices to carefully face your inner self is never just lonely. It is within the silence that things become clear.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You want to be alone and think quietly.</li>
+                <li>You feel a bit tired of constantly adapting to others.</li>
+                <li>You are searching deep within yourself for an important answer.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Time alone is not loneliness; it is your own quiet recharge time. Don't rush; protect that small light.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Have you had time recently to slowly face yourself alone? What voice can you hear in the silence right now?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">13</div>
+    </div>
+
+    <!-- Page 14: X The Wheel of Fortune -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">X · THE WHEEL OF FORTUNE</div>
+          <h2 class="artbook-title">The Wheel of Fortune</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="010.webp" alt="X The Wheel of Fortune" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Wheel of Fortune" depicts a large wheel turning. Traditionally, it means "turning point," "chance encounters," and "timing of change."</p>
+            <p class="artbook-p">The Snow Fairy Tarot interprets this as: <em>"The moment when it's okay to let yourself go with the flow."</em></p>
+            <p class="artbook-p">Things have their own timing to start moving. Rather than trying to forcefully control things, it is important to honestly accept the small chances that arrive before you.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You feel a situation has suddenly started to move.</li>
+                <li>An unexpected chance or encounter arrives.</li>
+                <li>The flow you've been in is about to change.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't need everything to go according to plan. Sometimes, riding the wave is the very power you need for things to go well.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If you were to let go of control a little and let yourself go with the flow, what could that be?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">14</div>
+    </div>
+
+    <!-- Page 15: XI Justice -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XI · JUSTICE</div>
+          <h2 class="artbook-title">Justice</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="011.webp" alt="XI Justice" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"Justice" holds scales and a sword in balance. Traditionally, this card represents "fairness," "balance," "clarity," and "honest judgment."</p>
+            <p class="artbook-p">The Snow Fairy Tarot carries the message: <em>"Staying true and sincere to yourself is your strongest protection."</em></p>
+            <p class="artbook-p">Rather than letting temporary emotions sweep you away, choose what feels genuinely fair to both yourself and others. That quiet honesty will return to you as deep trust.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are called to make a fair and balanced choice.</li>
+                <li>You feel anxious about whether your sincerity will be recognized.</li>
+                <li>You want to realign your inner balance and sense of peace.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Being sincere is never a detour. Every honest choice you make will return to you in a meaningful way.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Have you felt tired recently from trying so hard to do the right thing? How has your past sincerity supported you over time?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">15</div>
+    </div>
+
+    <!-- Page 16: XII The Hanged Man -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XII · THE HANGED MAN</div>
+          <h2 class="artbook-title">The Hanged Man</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="012.webp" alt="XII The Hanged Man" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Hanged Man" hangs upside down, yet wears a serene expression. Traditionally, it symbolizes "pause," "shift in perspective," and "patient surrender."</p>
+            <p class="artbook-p">The Snow Fairy Tarot gently reminds us: <em>"Even when things feel still, this time is full of purpose."</em></p>
+            <p class="artbook-p">When progress feels slow, it isn't wasted time—it is a valuable space for shifting how you see things. Pause, rest, and enjoy the unexpected view from where you are.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You feel frustrated because a situation isn't moving as fast as you'd like.</li>
+                <li>You are waiting patiently for the right time while setting aside immediate desires.</li>
+                <li>You want to look at a situation from a completely new angle.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">A pause is never wasted time. The moment when the scenery shifts and clarity arrives will surely come.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If this feeling of being "stuck" actually holds a unique perspective, what can you notice from here that you couldn't see before?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">16</div>
+    </div>
+
+    <!-- Page 17: XIII Death (Rebirth) -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XIII · DEATH (REBIRTH)</div>
+          <h2 class="artbook-title">Death (Rebirth)</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="013.webp" alt="XIII Death (Rebirth)" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"Death" is often the card people feel most hesitant about. However, what this card truly speaks of is not an end in itself, but the <strong>quiet, hopeful beginning that follows every ending</strong>.</p>
+            <p class="artbook-p">When something comes to a close, feeling sadness is natural. The Snow Fairy Tarot simply reminds us that an ending creates space for something new to gently take root. Just as trees shed old leaves to prepare for spring, letting go is not simply losing—it is making room for the next chapter.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>A relationship, role, or stage of life is coming to a conclusion.</li>
+                <li>You feel sadness or apprehension in the face of major change.</li>
+                <li>You know it is time to move on, but are still processing emotions.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't need to force positivity right away. Honor your feelings as they are; a new season will always follow.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If something in your life is drawing to a close, how would you describe your feelings gently before letting go?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">17</div>
+    </div>
+
+    <!-- Page 18: XIV Temperance -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XIV · TEMPERANCE</div>
+          <h2 class="artbook-title">Temperance</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="014.webp" alt="XIV Temperance" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"Temperance" shows water flowing gently between two vessels. Traditionally, it signifies "harmony," "balance," "moderation," and "gentle synthesis."</p>
+            <p class="artbook-p">The Snow Fairy Tarot brings the message: <em>"Seek a comfortable middle ground without pushing yourself too hard."</em></p>
+            <p class="artbook-p">You don't need to strive intensely, nor do you need to retreat completely. Finding a peaceful, steady rhythm builds long-lasting peace of mind.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You are seeking a sustainable pace that avoids burnout.</li>
+                <li>You want to bring harmony between differing ideas or aspects of life.</li>
+                <li>You want to restore balance between your mind and body.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">You don't have to keep everything in flawless order. Finding your personal "just right" is a wonderful way to live.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">What does a "just right" balance look like for you today—neither pushing too hard nor resting too much?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">18</div>
+    </div>
+
+    <!-- Page 19: XV The Devil -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XV · THE DEVIL</div>
+          <h2 class="artbook-title">The Devil</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="015.webp" alt="XV The Devil" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Devil" is often discussed in terms of temptation or feeling bound. In the Snow Fairy Tarot, this card serves as <strong>permission to be gentle with yourself when you've been overly strict</strong>.</p>
+            <p class="artbook-p">Striving to do things "properly" is admirable. But when that standard leaves you exhausted, this card softly reminds you that it is okay to loosen your grip.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You feel exhausted from holding yourself to very strict standards.</li>
+                <li>You are blaming yourself for struggling to stop a comfort habit.</li>
+                <li>You feel guilty about allowing yourself to lean on someone or rest.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Pampering yourself occasionally is not laziness. Offer your hardworking self a little extra kindness and rest.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If you have been hard on yourself lately, what gentle treat or moment of ease would you like to give yourself right now?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">19</div>
+    </div>
+
+    <!-- Page 20: XVI The Tower -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XVI · THE TOWER</div>
+          <h2 class="artbook-title">The Tower</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="016.webp" alt="XVI The Tower" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Tower" is typically pictured as a structure struck by lightning, representing disruption. In the Snow Fairy Tarot, we view this as <strong>liberation from a space that had grown too small for you</strong>.</p>
+            <p class="artbook-p">Watching something crumble can feel disorienting. Yet, if that structure was a place you outgrew, its falling away opens the door to your next home.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You feel unsettled by unexpected shifts or surprises.</li>
+                <li>Something you carefully built is changing in unplanned ways.</li>
+                <li>You are still processing the shock of a sudden event.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">When something falls away, you are not left with nothing. You have open ground—and freedom to choose what to build next.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">On the open ground left behind by recent shifts, what new shape or dream would you like to choose next?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">20</div>
+    </div>
+
+    <!-- Page 21: XVII The Star -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XVII · THE STAR</div>
+          <h2 class="artbook-title">The Star</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="017.webp" alt="XVII The Star" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Star" shows a peaceful figure pouring water beneath a starlit night sky. Traditionally, it stands for hope, wishes, and deep healing.</p>
+            <p class="artbook-p">The Snow Fairy Tarot carries the message: <em>"Keeping a soft wish in your heart is always meaningful."</em></p>
+            <p class="artbook-p">Even if results aren't immediately visible, hold onto that gentle light of hope within you. That small light will quietly illuminate the road ahead.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You want to hold onto your dreams without giving up.</li>
+                <li>You are searching for hope amidst uncertainty.</li>
+                <li>You need a quiet moment of emotional healing and peace.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Even if a wish takes time to come true, its light never fades. The hope you keep alive will always show you the way.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">What is a quiet wish you carry in your heart, even if it hasn't fully manifested yet?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">21</div>
+    </div>
+
+    <!-- Page 22: XVIII The Moon -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XVIII · THE MOON</div>
+          <h2 class="artbook-title">The Moon</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="018.webp" alt="XVIII The Moon" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Moon" is described as a card of uncertainty, capturing the feeling of not seeing clearly through mist.</p>
+            <p class="artbook-p">In the Snow Fairy Tarot, we see this uncertainty as <strong>proof of your sensitivity and rich imagination</strong>. When the future feels unclear, it shows a heart capable of feeling deeply.</p>
+            <p class="artbook-p">Moonlight gently lights the night path. Moving forward one small step at a time is more than enough.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You feel uncertain about what choice is right.</li>
+                <li>You feel a vague sense of anxiety without a clear cause.</li>
+                <li>You feel emotionally sensitive and easily swayed.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">It is okay not to have all the answers right now. In time, the mist will naturally clear at its own gentle pace.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">If you allow your uncertain feelings to exist without forcing them to go away, how does that shift your feeling right now?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">22</div>
+    </div>
+
+    <!-- Page 23: XIX The Sun -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XIX · THE SUN</div>
+          <h2 class="artbook-title">The Sun</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="019.webp" alt="XIX The Sun" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The Sun" shows an innocent, joyful smile beneath warm, bright rays. Traditionally, it signifies success, vitality, joy, and authenticity.</p>
+            <p class="artbook-p">The Snow Fairy Tarot invites you to: <em>"Allow yourself to feel pure, unreserved joy."</em></p>
+            <p class="artbook-p">When something wonderful happens, embrace it fully without holding back. Your genuine warmth softly warms everyone around you too.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>Something happy happens and you want to celebrate it fully.</li>
+                <li>Your past efforts are beginning to blossom into visible results.</li>
+                <li>You want to give yourself permission to feel joyful and free.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">There is no need to hold back your happiness. Your smile holds a quiet power that brings warmth to others.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Is there something in your life right now that you can allow yourself to feel purely happy about, without holding back?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">23</div>
+    </div>
+
+    <!-- Page 24: XX Judgment -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XX · JUDGMENT</div>
+          <h2 class="artbook-title">Judgment</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="020.webp" alt="XX Judgment" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"Judgment" depicts a quiet awakening called forth by a trumpet in the sky. Traditionally, it represents rebirth, inner realization, and fruition.</p>
+            <p class="artbook-p">The Snow Fairy Tarot brings the message: <em>"What you refused to give up on is quietly reaching fruition."</em></p>
+            <p class="artbook-p">Even if results took time, what you carefully nurtured in your heart has never been lost. The moment for it to unfold will surely arrive.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>A dream you nearly set aside receives new light and hope.</li>
+                <li>Past experiences begin to show their true value and meaning.</li>
+                <li>You want to look back and gently say to yourself, "I did well."</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">The time you spent holding on was never wasted. Every small step is gathering to bloom into something meaningful.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Is there something you have quietly kept going with, without giving up? How might it be coming to fruition right now?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">24</div>
+    </div>
+
+    <!-- Page 25: XXI The World -->
+    <div class="page">
+      <div class="page-inner artbook-layout">
+        <div class="artbook-header">
+          <div class="artbook-num">XXI · THE WORLD</div>
+          <h2 class="artbook-title">The World</h2>
+        </div>
+
+        <div class="artbook-image-stage">
+          <img src="021.webp" alt="XXI The World" class="artbook-card-img">
+        </div>
+
+        <div class="artbook-text-zone">
+          <div class="artbook-main-msg">
+            <h3 class="artbook-heading">What This Card Wants to Tell You</h3>
+            <p class="artbook-p">"The World" rests at the end of the Major Arcana journey, wrapped in a wreath of flowers and celebration. Traditionally, it signifies completion and harmony.</p>
+            <p class="artbook-p">The Snow Fairy Tarot gently reassures you: <em>"There is nothing missing in who you are right now."</em></p>
+            <p class="artbook-p">Your journey so far has had both moments of delight and moments of challenge. All of them have woven together to create the unique story of who you are today.</p>
+          </div>
+
+          <div class="artbook-2col">
+            <div>
+              <h3 class="artbook-heading" style="font-size: 1.1rem;">You May Meet This Card When:</h3>
+              <ul class="artbook-list">
+                <li>You have accomplished something meaningful and reached a natural milestone.</li>
+                <li>You want to acknowledge and honor the path you have walked so far.</li>
+                <li>You want to quietly savor a deep sense of fulfillment.</li>
+              </ul>
+            </div>
+            
+            <div class="artbook-notes-wrapper">
+              <div class="artbook-note artbook-note-pink">
+                <div class="artbook-note-title">✨ Gentle Thought</div>
+                <p class="artbook-note-text">Take pride in how far you have come. Every completion is also the serene beginning of your next beautiful story.</p>
+              </div>
+              <div class="artbook-note artbook-note-blue">
+                <div class="artbook-note-title">🌸 Reflection</div>
+                <p class="artbook-note-text">Looking back on the path you have walked to reach this point, what kind, encouraging words would you like to offer yourself?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">25</div>
+    </div>
+
+    <div class="page">
+      <div class="pure-page-inner">
+        <section class="artbook-ending-page">
+          
+          <div class="ending-top">
+            <span>✦ ❄ ✦</span>
+          </div>
+
+          <div class="ending-main">
+            <div class="ending-eyebrow">UNTIL WE MEET AGAIN</div>
+            <h1 class="ending-title">Thank You, Dear Traveler</h1>
+            
+            <p class="ending-poem">
+              Every card is an invitation.<br>
+              Every question is a doorway.<br>
+              Every new day holds a little magic.
+            </p>
+          </div>
+
+          <div class="ending-reflection">
+            <p>
+              May this guide bring you comfort,<br>
+              curiosity, and a little more light<br>
+              to your journey.
+            </p>
+            <div class="ending-reminders">
+              Keep exploring.<br>
+              Keep listening to your intuition.<br>
+              Keep a little magic in your heart.
+            </div>
+          </div>
+
+          <div class="ending-cta">
+            <div class="cta-label">CONTINUE YOUR JOURNEY</div>
+            <p>
+              Draw a daily card, reflect on your day,<br>
+              and discover a little message just for you.
+            </p>
+            <a href="https://akimoneynote2026-commits.github.io/snow-tarot/" target="_blank" rel="noopener noreferrer" class="cta-link">
+              Draw Your Daily Card
+            </a>
+          </div>
+
+          <div class="ending-signature">
+            ❄ Snow Fairy Tarot ❄
+          </div>
+
+        </section>
+      </div>
+      <div class="page-number">26</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
